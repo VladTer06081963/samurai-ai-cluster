@@ -1,0 +1,17 @@
+{
+  "name": "samurai-gateway",
+  "version": "1.0.0",
+  "description": "Smart API Gateway for Samurai AI Cluster with mode detection and failover",
+  "main": "src/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js"
+  },
+  "dependencies": {
+    "express": "^4.18.0",
+    "axios": "^1.6.0",
+    "redis": "^4.6.0",
+    "cors": "^2.8.5"
+  }
+}
