@@ -1,0 +1,28 @@
+http:
+  routers:
+    samurai-api:
+      rule: "Host(`api.openaiua.fr`)"
+      service: samurai-gateway
+      entryPoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+
+    samurai-webui:
+      rule: "Host(`app.openaiua.fr`)"
+      service: samurai-webui
+      entryPoints:
+        - websecure
+      tls:
+        certResolver: letsencrypt
+
+  services:
+    samurai-gateway:
+      loadBalancer:
+        servers:
+          - url: "http://162.19.248.57:3660"
+
+    samurai-webui:
+      loadBalancer:
+        servers:
+          - url: "http://10.8.0.20:8080"
